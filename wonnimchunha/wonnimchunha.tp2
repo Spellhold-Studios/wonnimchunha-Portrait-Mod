@@ -1,0 +1,261 @@
+// --------------------------------------------
+// Mod setup
+// --------------------------------------------
+// Basics
+BACKUP ~wonnimchunha/backup~
+AUTHOR ~Portraits by wonnimchunha, packaged by K'aeloree (kae@spellholdstudios.net)~
+VERSION ~v1~
+README ~wonnimchunha/wonnimchunhareadme.html~
+
+
+// --------------------------------------------
+// wonnimchunha's Alternative NPC Portrait Mod
+// --------------------------------------------
+BEGIN ~wonnimchunha's Portraits for PCs~
+  MKDIR ~portraits~
+  COPY ~wonnimchunha/portraits/aerie/naeriel.bmp~     ~portraits/lk#aeril.bmp~
+  COPY ~wonnimchunha/portraits/aerie/naeriem.bmp~     ~portraits/lk#aerim.bmp~
+  COPY ~wonnimchunha/portraits/aerie/naeries.bmp~     ~portraits/lk#aeris.bmp~
+  COPY ~wonnimchunha/portraits/ajantis/ajantisg.bmp~  ~portraits/lk#ajanl.bmp~
+  COPY ~wonnimchunha/portraits/ajantis/ajantism.bmp~  ~portraits/lk#ajanm.bmp~
+  COPY ~wonnimchunha/portraits/ajantis/ajantiss.bmp~  ~portraits/lk#ajans.bmp~
+  COPY ~wonnimchunha/portraits/anomen/nanomenl.bmp~   ~portraits/lk#anoml.bmp~
+  COPY ~wonnimchunha/portraits/anomen/nanomenm.bmp~   ~portraits/lk#anomm.bmp~
+  COPY ~wonnimchunha/portraits/anomen/nanomens.bmp~   ~portraits/lk#anoms.bmp~
+  COPY ~wonnimchunha/portraits/branwen/branweg.bmp~   ~portraits/lk#branl.bmp~
+  COPY ~wonnimchunha/portraits/branwen/branwem.bmp~   ~portraits/lk#branm.bmp~
+  COPY ~wonnimchunha/portraits/branwen/branwes.bmp~   ~portraits/lk#brans.bmp~
+  COPY ~wonnimchunha/portraits/cernd/ncerndl.bmp~     ~portraits/lk#cernl.bmp~
+  COPY ~wonnimchunha/portraits/cernd/ncerndl.bmp~     ~portraits/lk#cernm.bmp~
+  COPY ~wonnimchunha/portraits/cernd/ncerndl.bmp~     ~portraits/lk#cerns.bmp~
+  COPY ~wonnimchunha/portraits/coran/corang.bmp~      ~portraits/lk#coral.bmp~
+  COPY ~wonnimchunha/portraits/coran/coranm.bmp~      ~portraits/lk#coram.bmp~
+  COPY ~wonnimchunha/portraits/coran/corans.bmp~      ~portraits/lk#coras.bmp~
+  COPY ~wonnimchunha/portraits/edwin/nedwinl.bmp~     ~portraits/lk#edwil.bmp~
+  COPY ~wonnimchunha/portraits/edwin/nedwinm.bmp~     ~portraits/lk#edwim.bmp~
+  COPY ~wonnimchunha/portraits/edwin/nedwins.bmp~     ~portraits/lk#edwis.bmp~
+  COPY ~wonnimchunha/portraits/haerdalis/nhaerl.bmp~  ~portraits/lk#haerl.bmp~
+  COPY ~wonnimchunha/portraits/haerdalis/nhaerm.bmp~  ~portraits/lk#haerm.bmp~
+  COPY ~wonnimchunha/portraits/haerdalis/nhaers.bmp~  ~portraits/lk#haers.bmp~
+  COPY ~wonnimchunha/portraits/imoen/nimoenl.bmp~     ~portraits/lk#imoel.bmp~
+  COPY ~wonnimchunha/portraits/imoen/nimoenm.bmp~     ~portraits/lk#imoem.bmp~
+  COPY ~wonnimchunha/portraits/imoen/nimoens.bmp~     ~portraits/lk#imoes.bmp~
+  COPY ~wonnimchunha/portraits/safana/safanag.bmp~    ~portraits/lk#safal.bmp~
+  COPY ~wonnimchunha/portraits/safana/safanam.bmp~    ~portraits/lk#safam.bmp~
+  COPY ~wonnimchunha/portraits/safana/safanas.bmp~    ~portraits/lk#safas.bmp~
+  COPY ~wonnimchunha/portraits/xan/xang.bmp~          ~portraits/lk#xanl.bmp~
+  COPY ~wonnimchunha/portraits/xan/xanl.bmp~          ~portraits/lk#xanm.bmp~
+  COPY ~wonnimchunha/portraits/xan/xans.bmp~          ~portraits/lk#xans.bmp~
+  COPY ~wonnimchunha/portraits/yoshimo/nyoshiml.bmp~  ~portraits/lk#yoshl.bmp~
+  COPY ~wonnimchunha/portraits/yoshimo/nyoshimm.bmp~  ~portraits/lk#yoshm.bmp~
+  COPY ~wonnimchunha/portraits/yoshimo/nyoshims.bmp~  ~portraits/lk#yoshs.bmp~
+
+
+// Baldur's Gate II
+BEGIN ~Alternative Aerie (BGII)~
+REQUIRE_PREDICATE GAME_IS ~SOA~ OR GAME_IS ~TOB~ ~BGII is required to install this component.~
+  COPY ~wonnimchunha/portraits/aerie~      ~override~
+
+BEGIN ~Alternative Anomen (BGII)~
+REQUIRE_PREDICATE GAME_IS ~SOA~ OR GAME_IS ~TOB~ ~BGII is required to install this component.~
+  COPY ~wonnimchunha/portraits/anomen~     ~override~
+
+BEGIN ~Alternative Cernd (BGII)~
+REQUIRE_PREDICATE GAME_IS ~SOA~ OR GAME_IS ~TOB~ ~BGII is required to install this component.~
+  COPY ~wonnimchunha/portraits/cernd~      ~override~
+
+BEGIN ~Alternative Haer'Dalis (BGII)~
+REQUIRE_PREDICATE GAME_IS ~SOA~ OR GAME_IS ~TOB~ ~BGII is required to install this component.~
+  COPY ~wonnimchunha/portraits/haerdalis~  ~override~
+
+BEGIN ~Alternative Yoshimo (BGII)~
+REQUIRE_PREDICATE GAME_IS ~SOA~ OR GAME_IS ~TOB~ ~BGII is required to install this component.~
+  COPY ~wonnimchunha/portraits/yoshimo~  ~override~
+
+
+
+// Baldur's Gate
+BEGIN ~Alternative Branwen (BG)~
+REQUIRE_PREDICATE GAME_IS ~bg1~ OR GAME_IS ~TOTSC~ OR GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ OR GAME_IS ~BGT~ ~Baldur's Gate, BGT or TuTu/easyTuTu are required to install this component.~
+
+ACTION_IF GAME_IS ~BG1~ OR GAME_IS ~TOTSC~ THEN BEGIN
+  COPY ~wonnimchunha/portraits/branwen/branweg.bmp~  ~override/branweg.bmp~
+  COPY ~wonnimchunha/portraits/branwen/branwem.bmp~  ~override/branwel.bmp~
+  COPY ~wonnimchunha/portraits/branwen/branwes.bmp~  ~override/branwes.bmp~
+END ELSE BEGIN
+  ACTION_IF GAME_IS ~BGT~ THEN BEGIN
+    COPY ~wonnimchunha/portraits/branwen/branweg.bmp~  ~override/branwel.bmp~
+    COPY ~wonnimchunha/portraits/branwen/branwem.bmp~  ~override/branwem.bmp~
+    COPY ~wonnimchunha/portraits/branwen/branwes.bmp~  ~override/branwes.bmp~
+  END ELSE BEGIN
+    ACTION_IF GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ THEN BEGIN
+      COPY ~wonnimchunha/portraits/branwen/branwem.bmp~  ~override/_ranwel.bmp~
+      COPY ~wonnimchunha/portraits/branwen/branwes.bmp~  ~override/_ranwes.bmp~
+    END
+  END
+END
+
+BEGIN ~Alternative Coran (BG)~
+REQUIRE_PREDICATE GAME_IS ~bg1~ OR GAME_IS ~TOTSC~ OR GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ OR GAME_IS ~BGT~ ~Baldur's Gate, BGT or TuTu/easyTuTu are required to install this component.~
+
+ACTION_IF GAME_IS ~BG1~ OR GAME_IS ~TOTSC~ THEN BEGIN
+  COPY ~wonnimchunha/portraits/coran/corang.bmp~  ~override/corang.bmp~
+  COPY ~wonnimchunha/portraits/coran/coranm.bmp~  ~override/coranl.bmp~
+  COPY ~wonnimchunha/portraits/coran/corans.bmp~  ~override/corans.bmp~
+END ELSE BEGIN
+  ACTION_IF GAME_IS ~BGT~ THEN BEGIN
+    COPY ~wonnimchunha/portraits/coran/corang.bmp~  ~override/coranl.bmp~
+    COPY ~wonnimchunha/portraits/coran/coranm.bmp~  ~override/coranm.bmp~
+    COPY ~wonnimchunha/portraits/coran/corans.bmp~  ~override/corans.bmp~
+  END ELSE BEGIN
+    ACTION_IF GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ THEN BEGIN
+      COPY ~wonnimchunha/portraits/coran/coranm.bmp~  ~override/_oranl.bmp~
+      COPY ~wonnimchunha/portraits/coran/corans.bmp~  ~override/_orans.bmp~
+    END
+  END
+END
+
+BEGIN ~Alternative Safana (BG)~
+REQUIRE_PREDICATE GAME_IS ~bg1~ OR GAME_IS ~TOTSC~ OR GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ OR GAME_IS ~BGT~ ~Baldur's Gate, BGT or TuTu/easyTuTu are required to install this component.~
+
+ACTION_IF GAME_IS ~BG1~ OR GAME_IS ~TOTSC~ THEN BEGIN
+  COPY ~wonnimchunha/portraits/safana/safanag.bmp~  ~override/safanag.bmp~
+  COPY ~wonnimchunha/portraits/safana/safanam.bmp~  ~override/safanal.bmp~
+  COPY ~wonnimchunha/portraits/safana/safanas.bmp~  ~override/safanas.bmp~
+END ELSE BEGIN
+  ACTION_IF GAME_IS ~BGT~ THEN BEGIN
+    COPY ~wonnimchunha/portraits/safana/safanag.bmp~  ~override/safanal.bmp~
+    COPY ~wonnimchunha/portraits/safana/safanam.bmp~  ~override/safanam.bmp~
+    COPY ~wonnimchunha/portraits/safana/safanas.bmp~  ~override/safanas.bmp~
+  END ELSE BEGIN
+    ACTION_IF GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ THEN BEGIN
+      COPY ~wonnimchunha/portraits/safana/safanam.bmp~  ~override/_afanal.bmp~
+      COPY ~wonnimchunha/portraits/safana/safanas.bmp~  ~override/_afanas.bmp~
+    END
+  END
+END
+  
+
+
+// Both BGII & BG
+BEGIN ~Alternative Edwin I (BG/BGII)~
+REQUIRE_PREDICATE GAME_IS ~bg1~ OR GAME_IS ~TOTSC~ OR GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ OR GAME_IS ~BGT~ OR GAME_IS ~SOA~ OR GAME_IS ~TOB~ ~Baldur's Gate II, Baldur's Gate, BGT or TuTu/easyTuTu are required to install this component.~
+
+ACTION_IF GAME_IS ~BGT~ THEN BEGIN
+  COPY ~wonnimchunha/portraits/edwin/nedwinl.bmp~  ~override/edwinl.bmp~
+  COPY ~wonnimchunha/portraits/edwin/nedwinm.bmp~  ~override/edwinm.bmp~
+  COPY ~wonnimchunha/portraits/edwin/nedwins.bmp~  ~override/edwins.bmp~
+END
+
+ACTION_IF GAME_IS ~SOA~ OR GAME_IS ~TOB~ THEN BEGIN
+  COPY ~wonnimchunha/portraits/edwin~  ~override~
+END ELSE BEGIN
+  ACTION_IF GAME_IS ~BG1~ OR GAME_IS ~TOTSC~ THEN BEGIN
+    COPY ~wonnimchunha/portraits/edwin/nedwinl.bmp~  ~override/edwing.bmp~
+    COPY ~wonnimchunha/portraits/edwin/nedwinm.bmp~  ~override/edwinl.bmp~
+    COPY ~wonnimchunha/portraits/edwin/nedwins.bmp~  ~override/edwins.bmp~
+  END ELSE BEGIN
+    ACTION_IF GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ THEN BEGIN
+      COPY ~wonnimchunha/portraits/edwin/nedwinm.bmp~  ~override/_dwinl.bmp~
+      COPY ~wonnimchunha/portraits/edwin/nedwins.bmp~  ~override/_dwins.bmp~
+    END
+  END
+END
+
+BEGIN ~Alternative Edwin II (BG/BGII)~
+REQUIRE_PREDICATE GAME_IS ~bg1~ OR GAME_IS ~TOTSC~ OR GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ OR GAME_IS ~BGT~ OR GAME_IS ~SOA~ OR GAME_IS ~TOB~ ~Baldur's Gate II, Baldur's Gate, BGT or TuTu/easyTuTu are required to install this component.~
+
+ACTION_IF GAME_IS ~BGT~ THEN BEGIN
+  COPY ~wonnimchunha/portraits/edwin2/nedwinl.bmp~  ~override/edwinl.bmp~
+  COPY ~wonnimchunha/portraits/edwin2/nedwinm.bmp~  ~override/edwinm.bmp~
+  COPY ~wonnimchunha/portraits/edwin2/nedwins.bmp~  ~override/edwins.bmp~
+END
+
+ACTION_IF GAME_IS ~SOA~ OR GAME_IS ~TOB~ THEN BEGIN
+  COPY ~wonnimchunha/portraits/edwin2~  ~override~
+END ELSE BEGIN
+  ACTION_IF GAME_IS ~BG1~ OR GAME_IS ~TOTSC~ THEN BEGIN
+    COPY ~wonnimchunha/portraits/edwin2/nedwinl.bmp~  ~override/edwing.bmp~
+    COPY ~wonnimchunha/portraits/edwin2/nedwinm.bmp~  ~override/edwinl.bmp~
+    COPY ~wonnimchunha/portraits/edwin2/nedwins.bmp~  ~override/edwins.bmp~
+  END ELSE BEGIN
+    ACTION_IF GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ THEN BEGIN
+      COPY ~wonnimchunha/portraits/edwin2/nedwinm.bmp~  ~override/_dwinl.bmp~
+      COPY ~wonnimchunha/portraits/edwin2/nedwins.bmp~  ~override/_dwins.bmp~
+    END
+  END
+END
+
+BEGIN ~Alternative Imoen (BG/BGII)~
+REQUIRE_PREDICATE GAME_IS ~bg1~ OR GAME_IS ~TOTSC~ OR GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ OR GAME_IS ~BGT~ OR GAME_IS ~SOA~ OR GAME_IS ~TOB~ ~Baldur's Gate II, Baldur's Gate, BGT or TuTu/easyTuTu are required to install this component.~
+
+ACTION_IF GAME_IS ~BGT~ THEN BEGIN
+  COPY ~wonnimchunha/portraits/imoen/nimoenl.bmp~  ~override/imoenl.bmp~
+  COPY ~wonnimchunha/portraits/imoen/nimoenm.bmp~  ~override/imoenm.bmp~
+  COPY ~wonnimchunha/portraits/imoen/nimoens.bmp~  ~override/imoens.bmp~
+END 
+
+ACTION_IF GAME_IS ~SOA~ OR GAME_IS ~TOB~ THEN BEGIN
+  COPY ~wonnimchunha/portraits/imoen~  ~override~
+END ELSE BEGIN
+  ACTION_IF GAME_IS ~BG1~ OR GAME_IS ~TOTSC~ THEN BEGIN
+    COPY ~wonnimchunha/portraits/imoen/nimoenl.bmp~  ~override/imoeng.bmp~
+    COPY ~wonnimchunha/portraits/imoen/nimoenm.bmp~  ~override/imoenl.bmp~
+    COPY ~wonnimchunha/portraits/imoen/nimoens.bmp~  ~override/imoens.bmp~
+  END ELSE BEGIN
+    ACTION_IF GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ THEN BEGIN
+      COPY ~wonnimchunha/portraits/imoen/nimoenm.bmp~  ~override/_moenl.bmp~
+      COPY ~wonnimchunha/portraits/imoen/nimoens.bmp~  ~override/_moens.bmp~
+    END
+  END
+END
+
+
+// Both BGII Mod & BG
+BEGIN ~Alternative Ajantis (BG/BGII Mod)~
+REQUIRE_PREDICATE GAME_IS ~bg1~ OR GAME_IS ~TOTSC~ OR GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ OR GAME_IS ~BGT~ OR MOD_IS_INSTALLED ~ajantis.tp2~ ~0~ ~The Ajantis NPC Mod, Baldur's Gate, BGT or TuTu/easyTuTu are required to install this component.~
+
+ACTION_IF MOD_IS_INSTALLED ~ajantis.tp2~ ~0~ THEN BEGIN
+  COPY ~wonnimchunha/portraits/ajantis/ajantisg.bmp~  ~override/c#ajanl.bmp~
+  COPY ~wonnimchunha/portraits/ajantis/ajantism.bmp~  ~override/c#ajanm.bmp~
+  COPY ~wonnimchunha/portraits/ajantis/ajantiss.bmp~  ~override/c#ajans.bmp~
+END 
+
+ACTION_IF GAME_IS ~BG1~ OR GAME_IS ~TOTSC~ THEN BEGIN
+  COPY ~wonnimchunha/portraits/ajantis~  ~override~
+END ELSE BEGIN
+  ACTION_IF GAME_IS ~BGT~ THEN BEGIN
+    COPY ~wonnimchunha/portraits/ajantis/ajantisg.bmp~  ~override/ajantisl.bmp~
+    COPY ~wonnimchunha/portraits/ajantis/ajantism.bmp~  ~override/ajantism.bmp~
+    COPY ~wonnimchunha/portraits/ajantis/ajantiss.bmp~  ~override/ajantiss.bmp~
+  END ELSE BEGIN
+    ACTION_IF GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ THEN BEGIN
+      COPY ~wonnimchunha/portraits/ajantis/ajantism.bmp~  ~override/_jantisl.bmp~
+      COPY ~wonnimchunha/portraits/ajantis/ajantiss.bmp~  ~override/_jantiss.bmp~
+    END
+  END
+END
+
+BEGIN ~Alternative Xan (BG/BGII Mod)~
+REQUIRE_PREDICATE GAME_IS ~bg1~ OR GAME_IS ~TOTSC~ OR GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ OR GAME_IS ~BGT~ OR MOD_IS_INSTALLED ~xan.tp2~ ~0~ ~The Xan NPC Mod, Baldur's Gate, BGT or TuTu/easyTuTu are required to install this component.~
+
+ACTION_IF MOD_IS_INSTALLED ~xan.tp2~ ~0~ THEN BEGIN
+  COPY ~wonnimchunha/portraits/xan/xang.bmp~  ~override/o#xanl.bmp~
+  COPY ~wonnimchunha/portraits/xan/xanl.bmp~  ~override/o#xanm.bmp~
+  COPY ~wonnimchunha/portraits/xan/xans.bmp~  ~override/o#xans.bmp~
+END 
+
+ACTION_IF GAME_IS ~BG1~ OR GAME_IS ~TOTSC~ THEN BEGIN
+  COPY ~wonnimchunha/portraits/xan~  ~override~
+END ELSE BEGIN
+  ACTION_IF GAME_IS ~BGT~ THEN BEGIN
+    COPY ~wonnimchunha/portraits/xan/xang.bmp~  ~override/xanl.bmp~
+    COPY ~wonnimchunha/portraits/xan/xanl.bmp~  ~override/xanm.bmp~
+    COPY ~wonnimchunha/portraits/xan/xans.bmp~  ~override/xans.bmp~
+  END ELSE BEGIN
+    ACTION_IF GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ THEN BEGIN
+      COPY ~wonnimchunha/portraits/xan/xanl.bmp~  ~override/_anl.bmp~
+      COPY ~wonnimchunha/portraits/xan/xans.bmp~  ~override/_ans.bmp~
+    END
+  END
+END
