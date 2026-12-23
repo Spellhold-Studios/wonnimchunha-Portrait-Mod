@@ -295,6 +295,29 @@
         border-bottom: 1px solid black;
       }
 
+      #gallery {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.25em 1em;
+        margin: 1.5em auto;
+      }
+      #gallery a {
+        width: 150px;
+        max-width: 100%;
+        text-align: center;
+        border: 0;
+      }
+      #gallery img {
+        display: block;
+        width: 100%;
+        margin-bottom: .45em;
+        border: 0;
+      }
+      #gallery a:hover, #gallery a:focus {
+        text-decoration: underline;
+      }
+
     -->
     /*]]>*/
     </style>
@@ -318,6 +341,7 @@
         <hr />
         <p class="menu">
           <a href="#intro">Introduction</a> &middot;
+          <a href="#gallery">Gallery</a> &middot;
           <a href="#installation">Installation</a> &middot;
           <a href="#credits">Credits</a> &middot;
           <a href="#version">Version History</a>
@@ -330,21 +354,23 @@
         <div class="content">
           <h2>Introduction</h2>
           <p>We have some wonderful and inspiring artists here at Spellhold Studios, and we are lucky that some of them enjoy creating portraits for the Baldur's Gate Series.</p>
-          <p>wonnimchunha's portrait pack contains 12 professional-quality portraits replacing those of existing NPCs. These NPCs are, in alphabetical order:<ul>
-          <li>Aerie</li> 
-          <li>Ajantis</li>
-          <li>Anomen</li>
-          <li>Branwen</li>
-          <li>Cernd</li>
-          <li>Coran</li>
-          <li>Edwin</li>
-          <li>Haer'Dalis</li> 
-          <li>Imoen</li>
-          <li>Safana</li>
-          <li>Xan</li>
-          <li>Yoshimo</li>
-          </ul></p>
-          <p>Each portrait is installed individually, so you get to choose which portraits you use, and you also have the option of using the portraits for your own PC.</p>
+          <p>wonnimchunha's Portrait Mod includes 13 portraits for 12 NPCs. Choose which NPC portraits to replace, including one of two alternatives for Edwin. You can also install the complete collection for your own characters.</p>
+          <p>Select a portrait to see it at full size.</p>
+          <div id="gallery">
+            <a href="portraits/aerie/naeriel.bmp"><img src="portraits/aerie/naeriel.bmp" alt="Aerie" />Aerie</a>
+            <a href="portraits/ajantis/ajantisg.bmp"><img src="portraits/ajantis/ajantisg.bmp" alt="Ajantis" />Ajantis</a>
+            <a href="portraits/anomen/nanomenl.bmp"><img src="portraits/anomen/nanomenl.bmp" alt="Anomen" />Anomen</a>
+            <a href="portraits/branwen/branweg.bmp"><img src="portraits/branwen/branweg.bmp" alt="Branwen" />Branwen</a>
+            <a href="portraits/cernd/ncerndl.bmp"><img src="portraits/cernd/ncerndl.bmp" alt="Cernd" />Cernd</a>
+            <a href="portraits/coran/corang.bmp"><img src="portraits/coran/corang.bmp" alt="Coran" />Coran</a>
+            <a href="portraits/edwin/nedwinl.bmp"><img src="portraits/edwin/nedwinl.bmp" alt="Edwin I" />Edwin I</a>
+            <a href="portraits/edwin2/nedwinl.bmp"><img src="portraits/edwin2/nedwinl.bmp" alt="Edwin II" />Edwin II</a>
+            <a href="portraits/haerdalis/nhaerl.bmp"><img src="portraits/haerdalis/nhaerl.bmp" alt="Haer'Dalis" />Haer'Dalis</a>
+            <a href="portraits/imoen/nimoenl.bmp"><img src="portraits/imoen/nimoenl.bmp" alt="Imoen" />Imoen</a>
+            <a href="portraits/safana/safanag.bmp"><img src="portraits/safana/safanag.bmp" alt="Safana" />Safana</a>
+            <a href="portraits/xan/xang.bmp"><img src="portraits/xan/xang.bmp" alt="Xan" />Xan</a>
+            <a href="portraits/yoshimo/nyoshiml.bmp"><img src="portraits/yoshimo/nyoshiml.bmp" alt="Yoshimo" />Yoshimo</a>
+          </div>
           <p>Visit the <a href="http://www.spellholdstudios.net/ie/portraits">website</a> or <a href="http://www.shsforums.net/index.php?showforum=584">forum</a> for all the latest updates to this mod.</p>
           <address>
             <span class="footer">wonnimchunha's Portrait Mod &gt; Introduction</span> &#8226;<a href="#top">BACK TO TOP</a>
@@ -398,6 +424,15 @@
         <a name="version" id="version"></a>
         <div class="content">
           <h2>Version history</h2>
+          <h6>Version 1.1 (unreleased)</h6>
+          <ul>
+            <li>Added support for Baldur's Gate: Enhanced Edition, Baldur's Gate II: Enhanced Edition and Enhanced Edition Trilogy.</li>
+            <li>Added medium and small portraits sized for the Enhanced Editions.</li>
+            <li>Fixed the medium and small versions of Cernd's portrait for player characters.</li>
+            <li>Made both Edwin portraits available for player characters.</li>
+            <li>Updated the installer so players can choose only one replacement portrait for Edwin at a time.</li>
+            <li>Added a gallery of all 13 portraits to the readme.</li>
+          </ul>
           <h6>22 July 2009 - Version 1.0:</h6>
           <ul>
             <li>Initial public release</li>
