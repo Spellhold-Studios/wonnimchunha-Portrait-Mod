@@ -8,10 +8,39 @@ VERSION ~v1~
 README ~wonnimchunha/wonnimchunhareadme.html~
 
 
+ALWAYS
+  DEFINE_ACTION_FUNCTION lk_install_ee_portrait
+    INT_VAR gender = 0
+    STR_VAR art = ~~ large = ~~ target = ~~
+  BEGIN
+    COPY ~wonnimchunha/portraits/%art%/%large%.bmp~ ~override/%target%l.bmp~
+    COPY ~wonnimchunha/ee/%art%m.bmp~ ~override/%target%m.bmp~
+    COPY ~wonnimchunha/ee/%art%s.bmp~ ~override/%target%s.bmp~
+    ACTION_IF gender > 0 BEGIN
+      APPEND ~bgee.lua~ ~portraits[#portraits + 1] = {'%target%', %gender%}~ UNLESS ~%target%~
+    END
+  END
+END
+
 // --------------------------------------------
 // wonnimchunha's Alternative NPC Portrait Mod
 // --------------------------------------------
 BEGIN ~wonnimchunha's Portraits for PCs~
+ACTION_IF GAME_IS ~bgee bg2ee eet~ BEGIN
+  LAF lk_install_ee_portrait INT_VAR gender = 2 STR_VAR art = ~aerie~ large = ~naeriel~ target = ~lk#aeri~ END
+  LAF lk_install_ee_portrait INT_VAR gender = 1 STR_VAR art = ~ajantis~ large = ~ajantisg~ target = ~lk#ajan~ END
+  LAF lk_install_ee_portrait INT_VAR gender = 1 STR_VAR art = ~anomen~ large = ~nanomenl~ target = ~lk#anom~ END
+  LAF lk_install_ee_portrait INT_VAR gender = 2 STR_VAR art = ~branwen~ large = ~branweg~ target = ~lk#bran~ END
+  LAF lk_install_ee_portrait INT_VAR gender = 1 STR_VAR art = ~cernd~ large = ~ncerndl~ target = ~lk#cern~ END
+  LAF lk_install_ee_portrait INT_VAR gender = 1 STR_VAR art = ~coran~ large = ~corang~ target = ~lk#cora~ END
+  LAF lk_install_ee_portrait INT_VAR gender = 1 STR_VAR art = ~edwin~ large = ~nedwinl~ target = ~lk#edwi~ END
+  LAF lk_install_ee_portrait INT_VAR gender = 1 STR_VAR art = ~edwin2~ large = ~nedwinl~ target = ~lk#edw2~ END
+  LAF lk_install_ee_portrait INT_VAR gender = 1 STR_VAR art = ~haerdalis~ large = ~nhaerl~ target = ~lk#haer~ END
+  LAF lk_install_ee_portrait INT_VAR gender = 2 STR_VAR art = ~imoen~ large = ~nimoenl~ target = ~lk#imoe~ END
+  LAF lk_install_ee_portrait INT_VAR gender = 2 STR_VAR art = ~safana~ large = ~safanag~ target = ~lk#safa~ END
+  LAF lk_install_ee_portrait INT_VAR gender = 1 STR_VAR art = ~xan~ large = ~xang~ target = ~lk#xan~ END
+  LAF lk_install_ee_portrait INT_VAR gender = 1 STR_VAR art = ~yoshimo~ large = ~nyoshiml~ target = ~lk#yosh~ END
+END ELSE BEGIN
   MKDIR ~portraits~
   COPY ~wonnimchunha/portraits/aerie/naeriel.bmp~     ~portraits/lk#aeril.bmp~
   COPY ~wonnimchunha/portraits/aerie/naeriem.bmp~     ~portraits/lk#aerim.bmp~
@@ -26,14 +55,17 @@ BEGIN ~wonnimchunha's Portraits for PCs~
   COPY ~wonnimchunha/portraits/branwen/branwem.bmp~   ~portraits/lk#branm.bmp~
   COPY ~wonnimchunha/portraits/branwen/branwes.bmp~   ~portraits/lk#brans.bmp~
   COPY ~wonnimchunha/portraits/cernd/ncerndl.bmp~     ~portraits/lk#cernl.bmp~
-  COPY ~wonnimchunha/portraits/cernd/ncerndl.bmp~     ~portraits/lk#cernm.bmp~
-  COPY ~wonnimchunha/portraits/cernd/ncerndl.bmp~     ~portraits/lk#cerns.bmp~
+  COPY ~wonnimchunha/portraits/cernd/ncerndm.bmp~     ~portraits/lk#cernm.bmp~
+  COPY ~wonnimchunha/portraits/cernd/ncernds.bmp~     ~portraits/lk#cerns.bmp~
   COPY ~wonnimchunha/portraits/coran/corang.bmp~      ~portraits/lk#coral.bmp~
   COPY ~wonnimchunha/portraits/coran/coranm.bmp~      ~portraits/lk#coram.bmp~
   COPY ~wonnimchunha/portraits/coran/corans.bmp~      ~portraits/lk#coras.bmp~
   COPY ~wonnimchunha/portraits/edwin/nedwinl.bmp~     ~portraits/lk#edwil.bmp~
   COPY ~wonnimchunha/portraits/edwin/nedwinm.bmp~     ~portraits/lk#edwim.bmp~
   COPY ~wonnimchunha/portraits/edwin/nedwins.bmp~     ~portraits/lk#edwis.bmp~
+  COPY ~wonnimchunha/portraits/edwin2/nedwinl.bmp~    ~portraits/lk#edw2l.bmp~
+  COPY ~wonnimchunha/portraits/edwin2/nedwinm.bmp~    ~portraits/lk#edw2m.bmp~
+  COPY ~wonnimchunha/portraits/edwin2/nedwins.bmp~    ~portraits/lk#edw2s.bmp~
   COPY ~wonnimchunha/portraits/haerdalis/nhaerl.bmp~  ~portraits/lk#haerl.bmp~
   COPY ~wonnimchunha/portraits/haerdalis/nhaerm.bmp~  ~portraits/lk#haerm.bmp~
   COPY ~wonnimchunha/portraits/haerdalis/nhaers.bmp~  ~portraits/lk#haers.bmp~
@@ -49,34 +81,59 @@ BEGIN ~wonnimchunha's Portraits for PCs~
   COPY ~wonnimchunha/portraits/yoshimo/nyoshiml.bmp~  ~portraits/lk#yoshl.bmp~
   COPY ~wonnimchunha/portraits/yoshimo/nyoshimm.bmp~  ~portraits/lk#yoshm.bmp~
   COPY ~wonnimchunha/portraits/yoshimo/nyoshims.bmp~  ~portraits/lk#yoshs.bmp~
+END
 
 
 // Baldur's Gate II
 BEGIN ~Alternative Aerie (BGII)~
-REQUIRE_PREDICATE GAME_IS ~SOA~ OR GAME_IS ~TOB~ ~BGII is required to install this component.~
+REQUIRE_PREDICATE GAME_IS ~bg2ee eet~ OR GAME_IS ~SOA~ OR GAME_IS ~TOB~ ~BGII is required to install this component.~
+ACTION_IF GAME_IS ~bg2ee eet~ BEGIN
+  LAF lk_install_ee_portrait STR_VAR art = ~aerie~ large = ~naeriel~ target = ~naerie~ END
+END ELSE BEGIN
   COPY ~wonnimchunha/portraits/aerie~      ~override~
+END
 
 BEGIN ~Alternative Anomen (BGII)~
-REQUIRE_PREDICATE GAME_IS ~SOA~ OR GAME_IS ~TOB~ ~BGII is required to install this component.~
+REQUIRE_PREDICATE GAME_IS ~bg2ee eet~ OR GAME_IS ~SOA~ OR GAME_IS ~TOB~ ~BGII is required to install this component.~
+ACTION_IF GAME_IS ~bg2ee eet~ BEGIN
+  LAF lk_install_ee_portrait STR_VAR art = ~anomen~ large = ~nanomenl~ target = ~nanomen~ END
+END ELSE BEGIN
   COPY ~wonnimchunha/portraits/anomen~     ~override~
+END
 
 BEGIN ~Alternative Cernd (BGII)~
-REQUIRE_PREDICATE GAME_IS ~SOA~ OR GAME_IS ~TOB~ ~BGII is required to install this component.~
+REQUIRE_PREDICATE GAME_IS ~bg2ee eet~ OR GAME_IS ~SOA~ OR GAME_IS ~TOB~ ~BGII is required to install this component.~
+ACTION_IF GAME_IS ~bg2ee eet~ BEGIN
+  LAF lk_install_ee_portrait STR_VAR art = ~cernd~ large = ~ncerndl~ target = ~ncernd~ END
+END ELSE BEGIN
   COPY ~wonnimchunha/portraits/cernd~      ~override~
+END
 
 BEGIN ~Alternative Haer'Dalis (BGII)~
-REQUIRE_PREDICATE GAME_IS ~SOA~ OR GAME_IS ~TOB~ ~BGII is required to install this component.~
+REQUIRE_PREDICATE GAME_IS ~bg2ee eet~ OR GAME_IS ~SOA~ OR GAME_IS ~TOB~ ~BGII is required to install this component.~
+ACTION_IF GAME_IS ~bg2ee eet~ BEGIN
+  LAF lk_install_ee_portrait STR_VAR art = ~haerdalis~ large = ~nhaerl~ target = ~nhaer~ END
+END ELSE BEGIN
   COPY ~wonnimchunha/portraits/haerdalis~  ~override~
+END
 
 BEGIN ~Alternative Yoshimo (BGII)~
-REQUIRE_PREDICATE GAME_IS ~SOA~ OR GAME_IS ~TOB~ ~BGII is required to install this component.~
+REQUIRE_PREDICATE GAME_IS ~bg2ee eet~ OR GAME_IS ~SOA~ OR GAME_IS ~TOB~ ~BGII is required to install this component.~
+ACTION_IF GAME_IS ~bg2ee eet~ BEGIN
+  LAF lk_install_ee_portrait STR_VAR art = ~yoshimo~ large = ~nyoshiml~ target = ~nyoshim~ END
+END ELSE BEGIN
   COPY ~wonnimchunha/portraits/yoshimo~  ~override~
+END
 
 
 
 // Baldur's Gate
 BEGIN ~Alternative Branwen (BG)~
-REQUIRE_PREDICATE GAME_IS ~bg1~ OR GAME_IS ~TOTSC~ OR GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ OR GAME_IS ~BGT~ ~Baldur's Gate, BGT or TuTu/easyTuTu are required to install this component.~
+REQUIRE_PREDICATE GAME_IS ~bgee eet~ OR GAME_IS ~bg1~ OR GAME_IS ~TOTSC~ OR GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ OR GAME_IS ~BGT~ ~Baldur's Gate, BGT or TuTu/easyTuTu are required to install this component.~
+
+ACTION_IF GAME_IS ~bgee eet~ BEGIN
+  LAF lk_install_ee_portrait STR_VAR art = ~branwen~ large = ~branweg~ target = ~branwe~ END
+END
 
 ACTION_IF GAME_IS ~BG1~ OR GAME_IS ~TOTSC~ THEN BEGIN
   COPY ~wonnimchunha/portraits/branwen/branweg.bmp~  ~override/branweg.bmp~
@@ -96,7 +153,11 @@ END ELSE BEGIN
 END
 
 BEGIN ~Alternative Coran (BG)~
-REQUIRE_PREDICATE GAME_IS ~bg1~ OR GAME_IS ~TOTSC~ OR GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ OR GAME_IS ~BGT~ ~Baldur's Gate, BGT or TuTu/easyTuTu are required to install this component.~
+REQUIRE_PREDICATE GAME_IS ~bgee eet~ OR GAME_IS ~bg1~ OR GAME_IS ~TOTSC~ OR GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ OR GAME_IS ~BGT~ ~Baldur's Gate, BGT or TuTu/easyTuTu are required to install this component.~
+
+ACTION_IF GAME_IS ~bgee eet~ BEGIN
+  LAF lk_install_ee_portrait STR_VAR art = ~coran~ large = ~corang~ target = ~coran~ END
+END
 
 ACTION_IF GAME_IS ~BG1~ OR GAME_IS ~TOTSC~ THEN BEGIN
   COPY ~wonnimchunha/portraits/coran/corang.bmp~  ~override/corang.bmp~
@@ -116,7 +177,11 @@ END ELSE BEGIN
 END
 
 BEGIN ~Alternative Safana (BG)~
-REQUIRE_PREDICATE GAME_IS ~bg1~ OR GAME_IS ~TOTSC~ OR GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ OR GAME_IS ~BGT~ ~Baldur's Gate, BGT or TuTu/easyTuTu are required to install this component.~
+REQUIRE_PREDICATE GAME_IS ~bgee eet~ OR GAME_IS ~bg1~ OR GAME_IS ~TOTSC~ OR GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ OR GAME_IS ~BGT~ ~Baldur's Gate, BGT or TuTu/easyTuTu are required to install this component.~
+
+ACTION_IF GAME_IS ~bgee eet~ BEGIN
+  LAF lk_install_ee_portrait STR_VAR art = ~safana~ large = ~safanag~ target = ~safana~ END
+END
 
 ACTION_IF GAME_IS ~BG1~ OR GAME_IS ~TOTSC~ THEN BEGIN
   COPY ~wonnimchunha/portraits/safana/safanag.bmp~  ~override/safanag.bmp~
@@ -139,7 +204,17 @@ END
 
 // Both BGII & BG
 BEGIN ~Alternative Edwin I (BG/BGII)~
-REQUIRE_PREDICATE GAME_IS ~bg1~ OR GAME_IS ~TOTSC~ OR GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ OR GAME_IS ~BGT~ OR GAME_IS ~SOA~ OR GAME_IS ~TOB~ ~Baldur's Gate II, Baldur's Gate, BGT or TuTu/easyTuTu are required to install this component.~
+SUBCOMPONENT ~Alternative Edwin (BG/BGII)~
+REQUIRE_PREDICATE GAME_IS ~bgee bg2ee eet~ OR GAME_IS ~bg1~ OR GAME_IS ~TOTSC~ OR GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ OR GAME_IS ~BGT~ OR GAME_IS ~SOA~ OR GAME_IS ~TOB~ ~Baldur's Gate II, Baldur's Gate, BGT or TuTu/easyTuTu are required to install this component.~
+
+ACTION_IF GAME_IS ~bgee bg2ee eet~ BEGIN
+  ACTION_IF GAME_IS ~bgee eet~ BEGIN
+    LAF lk_install_ee_portrait STR_VAR art = ~edwin~ large = ~nedwinl~ target = ~edwin~ END
+  END
+  ACTION_IF GAME_IS ~bg2ee eet~ BEGIN
+    LAF lk_install_ee_portrait STR_VAR art = ~edwin~ large = ~nedwinl~ target = ~nedwin~ END
+  END
+END
 
 ACTION_IF GAME_IS ~BGT~ THEN BEGIN
   COPY ~wonnimchunha/portraits/edwin/nedwinl.bmp~  ~override/edwinl.bmp~
@@ -163,7 +238,17 @@ END ELSE BEGIN
 END
 
 BEGIN ~Alternative Edwin II (BG/BGII)~
-REQUIRE_PREDICATE GAME_IS ~bg1~ OR GAME_IS ~TOTSC~ OR GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ OR GAME_IS ~BGT~ OR GAME_IS ~SOA~ OR GAME_IS ~TOB~ ~Baldur's Gate II, Baldur's Gate, BGT or TuTu/easyTuTu are required to install this component.~
+SUBCOMPONENT ~Alternative Edwin (BG/BGII)~
+REQUIRE_PREDICATE GAME_IS ~bgee bg2ee eet~ OR GAME_IS ~bg1~ OR GAME_IS ~TOTSC~ OR GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ OR GAME_IS ~BGT~ OR GAME_IS ~SOA~ OR GAME_IS ~TOB~ ~Baldur's Gate II, Baldur's Gate, BGT or TuTu/easyTuTu are required to install this component.~
+
+ACTION_IF GAME_IS ~bgee bg2ee eet~ BEGIN
+  ACTION_IF GAME_IS ~bgee eet~ BEGIN
+    LAF lk_install_ee_portrait STR_VAR art = ~edwin2~ large = ~nedwinl~ target = ~edwin~ END
+  END
+  ACTION_IF GAME_IS ~bg2ee eet~ BEGIN
+    LAF lk_install_ee_portrait STR_VAR art = ~edwin2~ large = ~nedwinl~ target = ~nedwin~ END
+  END
+END
 
 ACTION_IF GAME_IS ~BGT~ THEN BEGIN
   COPY ~wonnimchunha/portraits/edwin2/nedwinl.bmp~  ~override/edwinl.bmp~
@@ -187,7 +272,16 @@ END ELSE BEGIN
 END
 
 BEGIN ~Alternative Imoen (BG/BGII)~
-REQUIRE_PREDICATE GAME_IS ~bg1~ OR GAME_IS ~TOTSC~ OR GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ OR GAME_IS ~BGT~ OR GAME_IS ~SOA~ OR GAME_IS ~TOB~ ~Baldur's Gate II, Baldur's Gate, BGT or TuTu/easyTuTu are required to install this component.~
+REQUIRE_PREDICATE GAME_IS ~bgee bg2ee eet~ OR GAME_IS ~bg1~ OR GAME_IS ~TOTSC~ OR GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ OR GAME_IS ~BGT~ OR GAME_IS ~SOA~ OR GAME_IS ~TOB~ ~Baldur's Gate II, Baldur's Gate, BGT or TuTu/easyTuTu are required to install this component.~
+
+ACTION_IF GAME_IS ~bgee bg2ee eet~ BEGIN
+  ACTION_IF GAME_IS ~bgee eet~ BEGIN
+    LAF lk_install_ee_portrait STR_VAR art = ~imoen~ large = ~nimoenl~ target = ~imoen~ END
+  END
+  ACTION_IF GAME_IS ~bg2ee eet~ BEGIN
+    LAF lk_install_ee_portrait STR_VAR art = ~imoen~ large = ~nimoenl~ target = ~nimoen~ END
+  END
+END
 
 ACTION_IF GAME_IS ~BGT~ THEN BEGIN
   COPY ~wonnimchunha/portraits/imoen/nimoenl.bmp~  ~override/imoenl.bmp~
@@ -213,13 +307,21 @@ END
 
 // Both BGII Mod & BG
 BEGIN ~Alternative Ajantis (BG/BGII Mod)~
-REQUIRE_PREDICATE GAME_IS ~bg1~ OR GAME_IS ~TOTSC~ OR GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ OR GAME_IS ~BGT~ OR MOD_IS_INSTALLED ~ajantis.tp2~ ~0~ ~The Ajantis NPC Mod, Baldur's Gate, BGT or TuTu/easyTuTu are required to install this component.~
-
+REQUIRE_PREDICATE GAME_IS ~bgee eet~ OR GAME_IS ~bg1~ OR GAME_IS ~TOTSC~ OR GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ OR GAME_IS ~BGT~ OR MOD_IS_INSTALLED ~ajantis.tp2~ ~0~ ~The Ajantis NPC Mod, Baldur's Gate, BGT or TuTu/easyTuTu are required to install this component.~
 ACTION_IF MOD_IS_INSTALLED ~ajantis.tp2~ ~0~ THEN BEGIN
-  COPY ~wonnimchunha/portraits/ajantis/ajantisg.bmp~  ~override/c#ajanl.bmp~
-  COPY ~wonnimchunha/portraits/ajantis/ajantism.bmp~  ~override/c#ajanm.bmp~
-  COPY ~wonnimchunha/portraits/ajantis/ajantiss.bmp~  ~override/c#ajans.bmp~
-END 
+  ACTION_IF GAME_IS ~bgee bg2ee eet~ BEGIN
+    LAF lk_install_ee_portrait STR_VAR art = ~ajantis~ large = ~ajantisg~ target = ~c#ajan~ END
+  END ELSE BEGIN
+    COPY ~wonnimchunha/portraits/ajantis/ajantisg.bmp~  ~override/c#ajanl.bmp~
+    COPY ~wonnimchunha/portraits/ajantis/ajantism.bmp~  ~override/c#ajanm.bmp~
+    COPY ~wonnimchunha/portraits/ajantis/ajantiss.bmp~  ~override/c#ajans.bmp~
+  END
+END
+
+
+ACTION_IF GAME_IS ~bgee eet~ BEGIN
+  LAF lk_install_ee_portrait STR_VAR art = ~ajantis~ large = ~ajantisg~ target = ~ajantis~ END
+END
 
 ACTION_IF GAME_IS ~BG1~ OR GAME_IS ~TOTSC~ THEN BEGIN
   COPY ~wonnimchunha/portraits/ajantis~  ~override~
@@ -237,13 +339,21 @@ END ELSE BEGIN
 END
 
 BEGIN ~Alternative Xan (BG/BGII Mod)~
-REQUIRE_PREDICATE GAME_IS ~bg1~ OR GAME_IS ~TOTSC~ OR GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ OR GAME_IS ~BGT~ OR MOD_IS_INSTALLED ~xan.tp2~ ~0~ ~The Xan NPC Mod, Baldur's Gate, BGT or TuTu/easyTuTu are required to install this component.~
-
+REQUIRE_PREDICATE GAME_IS ~bgee eet~ OR GAME_IS ~bg1~ OR GAME_IS ~TOTSC~ OR GAME_IS ~TUTU~ OR GAME_IS ~TUTU_TOTSC~ OR GAME_IS ~TUTU+TOTSC~ OR GAME_IS ~BGT~ OR MOD_IS_INSTALLED ~xan.tp2~ ~0~ ~The Xan NPC Mod, Baldur's Gate, BGT or TuTu/easyTuTu are required to install this component.~
 ACTION_IF MOD_IS_INSTALLED ~xan.tp2~ ~0~ THEN BEGIN
-  COPY ~wonnimchunha/portraits/xan/xang.bmp~  ~override/o#xanl.bmp~
-  COPY ~wonnimchunha/portraits/xan/xanl.bmp~  ~override/o#xanm.bmp~
-  COPY ~wonnimchunha/portraits/xan/xans.bmp~  ~override/o#xans.bmp~
-END 
+  ACTION_IF GAME_IS ~bgee bg2ee eet~ BEGIN
+    LAF lk_install_ee_portrait STR_VAR art = ~xan~ large = ~xang~ target = ~o#xan~ END
+  END ELSE BEGIN
+    COPY ~wonnimchunha/portraits/xan/xang.bmp~  ~override/o#xanl.bmp~
+    COPY ~wonnimchunha/portraits/xan/xanl.bmp~  ~override/o#xanm.bmp~
+    COPY ~wonnimchunha/portraits/xan/xans.bmp~  ~override/o#xans.bmp~
+  END
+END
+
+
+ACTION_IF GAME_IS ~bgee eet~ BEGIN
+  LAF lk_install_ee_portrait STR_VAR art = ~xan~ large = ~xang~ target = ~xan~ END
+END
 
 ACTION_IF GAME_IS ~BG1~ OR GAME_IS ~TOTSC~ THEN BEGIN
   COPY ~wonnimchunha/portraits/xan~  ~override~
