@@ -4,7 +4,7 @@ Choose from 13 portraits for 12 NPCs in the Baldur's Gate series, including two 
 
 Artwork by **wonnimchunha** · Coding and packaging by **K'aeloree**
 
-[Download the latest release](https://github.com/Spellhold-Studios/wonnimchunha-Portrait-Mod/releases/latest)
+[Download the latest release](https://github.com/Spellhold-Studios/wonnimchunha-Portrait-Mod/releases/latest) · [Report an issue](https://github.com/Spellhold-Studios/wonnimchunha-Portrait-Mod/issues)
 
 ## Portrait gallery
 
@@ -32,4 +32,70 @@ Select a portrait to open the original bitmap.
   </tr>
 </table>
 
-All artwork © wonnimchunha. Please obtain permission from the authors before redistributing or hosting this mod.
+## Installation
+
+### Before you install
+
+Extract the archive and place the wonnimchunha folder in your game directory, alongside `chitin.key`. The file `wonnimchunha.tp2` should be directly inside the wonnimchunha folder.
+
+### Windows
+
+If the archive includes `setup-wonnimchunha.exe`, place it alongside `chitin.key`. If you downloaded the source archive, copy the Windows [WeiDU](https://www.weidu.org/) executable into the game directory and rename the copy to `setup-wonnimchunha.exe`.
+
+Run `setup-wonnimchunha.exe` and choose the portraits you want. Run it again to change your selections or uninstall the mod.
+
+### macOS and Linux
+
+Install [WeiDU](https://www.weidu.org/) for your platform. From the game directory, run the following command to install, change or remove components.
+
+`weidu wonnimchunha/wonnimchunha.tp2`
+
+## Compatibility and installation order
+
+### Supported games
+
+The mod supports Baldur's Gate with or without Tales of the Sword Coast, Baldur's Gate II with or without Throne of Bhaal, BG1Tutu, EasyTutu and Baldur's Gate Trilogy (BGT).
+
+Enhanced Edition support covers Baldur's Gate: Enhanced Edition (BGEE), Baldur's Gate II: Enhanced Edition (BG2EE) and Enhanced Edition Trilogy (EET).
+
+### Choosing portraits
+
+The installer offers individual NPC replacements based on your game and installed mods. You can choose one portrait for Edwin. The separate player character component includes both versions of Edwin and all 11 other portraits.
+
+For the Baldur's Gate II versions of Ajantis and Xan, install their NPC mods first. If more than one mod replaces the same portrait, install your preferred replacement last.
+
+## Credits
+
+Artwork by wonnimchunha. Coding and packaging by K'aeloree.
+
+### Tools and resources
+
+- [WeiDU](https://www.weidu.org/), by Westley Weimer and Valerio Bigiani (the bigg)
+- [Near Infinity](https://github.com/Argent77/NearInfinity), by Jon Olav Hauglid
+- [WinRAR](https://www.rarlab.com/), by Eugene Roshal and Alexander Roshal
+- [IESDP](https://gibberlings3.github.io/iesdp/), maintained by igi
+
+### Copyright notice
+
+wonnimchunha's Portrait Mod was developed by wonnimchunha and K'aeloree.
+
+All mod content is © wonnimchunha.
+
+Baldur's Gate, Baldur's Gate II: Shadows of Amn and Baldur's Gate II: Throne of Bhaal © TSR, Inc. The BioWare Infinity Engine is © BioWare Corp.
+
+Please note that any and all redistribution and/or hosting of this mod is expressly unwanted without permission from the authors.
+
+## Version history
+
+### Version 1.1 (unreleased)
+
+- Added support for Baldur's Gate: Enhanced Edition, Baldur's Gate II: Enhanced Edition and Enhanced Edition Trilogy.
+- Added medium and small portraits sized for the Enhanced Editions.
+- Fixed the medium and small versions of Cernd's portrait for player characters.
+- Made both Edwin portraits available for player characters.
+- Updated the installer so players can choose only one replacement portrait for Edwin at a time.
+- Updated the installation and compatibility notes and added a gallery of all 13 portraits to both readmes.
+
+### 22 July 2009 - Version 1.0
+
+- Initial public release
