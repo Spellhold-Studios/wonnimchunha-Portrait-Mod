@@ -34,21 +34,25 @@ Select a portrait to open the original bitmap.
 
 ## Installation
 
-### Before you install
+### Project Infinity
 
-Extract the archive and place the wonnimchunha folder in your game directory, alongside `chitin.key`. The file `wonnimchunha.tp2` should be directly inside the wonnimchunha folder.
+Import the `.iemod` file directly into Project Infinity and select the components you want. Leave the archive intact.
 
-### Windows
+### Manual installation
 
-If the archive includes `setup-wonnimchunha.exe`, place it alongside `chitin.key`. If you downloaded the source archive, copy the Windows [WeiDU](https://www.weidu.org/) executable into the game directory and rename the copy to `setup-wonnimchunha.exe`.
+Download the multi-platform `.zip` from the release assets. Extract its contents into your game directory so the `wonnimchunha` folder and setup files sit alongside `chitin.key`. Keep the folder structure intact.
 
-Run `setup-wonnimchunha.exe` and choose the portraits you want. Run it again to change your selections or uninstall the mod.
+Run the launcher for your platform and choose your portraits. Run it again to change your selections or uninstall the mod.
 
-### macOS and Linux
+Windows — `setup-wonnimchunha.exe`
 
-Install [WeiDU](https://www.weidu.org/) for your platform. From the game directory, run the following command to install, change or remove components.
+macOS — `setup-wonnimchunha.command`
 
-`weidu wonnimchunha/wonnimchunha.tp2`
+Linux — `./setup-wonnimchunha.sh`
+
+### Source archives
+
+GitHub’s automatic source archives omit the launchers. If you already have WeiDU installed, copy the `wonnimchunha` folder into your game directory and run `weidu wonnimchunha/wonnimchunha.tp2` from there.
 
 ## Compatibility and installation order
 
@@ -94,6 +98,7 @@ Please note that any and all redistribution and/or hosting of this mod is expres
 - Fixed the medium and small versions of Cernd's portrait for player characters.
 - Made both Edwin portraits available for player characters.
 - Updated the installer so players can choose only one replacement portrait for Edwin at a time.
+- Added Project Infinity metadata and automated release packaging for .iemod and multi-platform .zip downloads.
 - Updated the installation and compatibility notes and added a gallery of all 13 portraits to both readmes.
 
 ### 22 July 2009 - Version 1.0

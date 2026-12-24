@@ -382,14 +382,16 @@
         <a name="installation" id="installation"></a>
         <div class="content">
           <h2>Installation</h2>
-          <h5>Before you install</h5>
-          <p>Extract the archive and place the wonnimchunha folder in your game directory, alongside <code>chitin.key</code>. The file <code>wonnimchunha.tp2</code> should be directly inside the wonnimchunha folder.</p>
-          <h5>Windows</h5>
-          <p>If the archive includes <code>setup-wonnimchunha.exe</code>, place it alongside <code>chitin.key</code>. If you downloaded the source archive, copy the Windows <a href="https://www.weidu.org/">WeiDU</a> executable into the game directory and rename the copy to <code>setup-wonnimchunha.exe</code>.</p>
-          <p>Run <code>setup-wonnimchunha.exe</code> and choose the portraits you want. Run it again to change your selections or uninstall the mod.</p>
-          <h5>macOS and Linux</h5>
-          <p>Install <a href="https://www.weidu.org/">WeiDU</a> for your platform. From the game directory, run the following command to install, change or remove components.</p>
-          <p><code>weidu wonnimchunha/wonnimchunha.tp2</code></p>
+          <h5>Project Infinity</h5>
+          <p>Import the <code>.iemod</code> file directly into Project Infinity and select the components you want. Leave the archive intact.</p>
+          <h5>Manual installation</h5>
+          <p>Download the multi-platform <code>.zip</code> from the release assets. Extract its contents into your game directory so the <code>wonnimchunha</code> folder and setup files sit alongside <code>chitin.key</code>. Keep the folder structure intact.</p>
+          <p>Run the launcher for your platform and choose your portraits. Run it again to change your selections or uninstall the mod.</p>
+          <p>Windows &#8212; <code>setup-wonnimchunha.exe</code></p>
+          <p>macOS &#8212; <code>setup-wonnimchunha.command</code></p>
+          <p>Linux &#8212; <code>./setup-wonnimchunha.sh</code></p>
+          <h5>Source archives</h5>
+          <p>GitHub&#8217;s automatic source archives omit the launchers. If you already have WeiDU installed, copy the <code>wonnimchunha</code> folder into your game directory and run <code>weidu wonnimchunha/wonnimchunha.tp2</code> from there.</p>
           <h2 id="compatibility">Compatibility and installation order</h2>
           <h5>Supported games</h5>
           <p>The mod supports Baldur's Gate with or without Tales of the Sword Coast, Baldur's Gate II with or without Throne of Bhaal, BG1Tutu, EasyTutu and Baldur's Gate Trilogy (BGT).</p>
@@ -441,6 +443,7 @@
             <li>Fixed the medium and small versions of Cernd's portrait for player characters.</li>
             <li>Made both Edwin portraits available for player characters.</li>
             <li>Updated the installer so players can choose only one replacement portrait for Edwin at a time.</li>
+            <li>Added Project Infinity metadata and automated release packaging for .iemod and multi-platform .zip downloads.</li>
             <li>Updated the installation and compatibility notes and added a gallery of all 13 portraits to both readmes.</li>
           </ul>
           <h6>22 July 2009 - Version 1.0:</h6>

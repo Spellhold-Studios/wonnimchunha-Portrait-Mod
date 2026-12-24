@@ -1,0 +1,18 @@
+name: Package WeiDU releases
+on:
+  release:
+    types: [published]
+
+jobs:
+  package:
+    permissions:
+      contents: write
+    strategy:
+      matrix:
+        type: [iemod, multi]
+    uses: InfinityTools/WeiduModPackagerLibrary/.github/workflows/WeiduModPackagerLibrary.yml@f2713e899ccca0f2b446ca4c014f45c368ce970f
+    with:
+      type: ${{ matrix.type }}
+      architecture: amd64
+      suffix: ${{ github.event.release.tag_name }}
+      naming: tp2
